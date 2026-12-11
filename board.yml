@@ -5,7 +5,7 @@ schema: 1
 name: "bmp581-breakout"
 title: "BMP581 breakout"
 description: "Breakout board for the Bosch BMP581 pressure sensor, built around driver-bmp581."
-org: "kokeb-labs-open-boards"
+org: "kokeb-labs-boards"
 repo: "board-bmp581-breakout"
 
 # concept > design > prototype > verified > released > deprecated
