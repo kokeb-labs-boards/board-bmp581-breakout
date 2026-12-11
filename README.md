@@ -2,7 +2,7 @@
 
 Breakout board for the Bosch BMP581 pressure sensor, built around driver-bmp581.
 
-[![CI](https://github.com/kokeb-labs-open-boards/board-bmp581-breakout/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kokeb-labs-open-boards/board-bmp581-breakout/actions/workflows/ci.yml)
+[![CI](https://github.com/kokeb-labs-boards/board-bmp581-breakout/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kokeb-labs-boards/board-bmp581-breakout/actions/workflows/ci.yml)
 
 An open board from [Kokeb Labs](https://github.com/kokeb-labs), built around the Kokeb Labs drivers.
 
@@ -37,10 +37,10 @@ CI runs both, with Markdown and YAML lint and the DCO sign-off check; the one re
 
 ## Contributing and support
 
-Read the organisation's [contributing guide](https://github.com/kokeb-labs-open-boards/.github/blob/main/CONTRIBUTING.md).
-Questions and ideas go to [Discussions](https://github.com/orgs/kokeb-labs-open-boards/discussions); report a
+Read the organisation's [contributing guide](https://github.com/kokeb-labs-boards/.github/blob/main/CONTRIBUTING.md).
+Questions and ideas go to [Discussions](https://github.com/orgs/kokeb-labs-boards/discussions); report a
 vulnerability privately as the
-[security policy](https://github.com/kokeb-labs-open-boards/.github/blob/main/SECURITY.md) describes.
+[security policy](https://github.com/kokeb-labs-boards/.github/blob/main/SECURITY.md) describes.
 
 ## Licence
 
