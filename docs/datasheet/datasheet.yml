@@ -1,0 +1,16 @@
+# Cover, edition and sources of the concept datasheet. The text is in datasheet.md, the facts in docs/model/board.yml
+schema: kokeb.datasheet/1
+output: docs/datasheet/BMP581-Breakout-Datasheet.pdf
+edition: A1
+date: 22 Dec 2026
+status: Concept
+tagline: "PLANNED BOARD  /  NOTHING TO BUILD YET"
+claim: A pressure sensor on a small board, for the bench and for driver tests.
+sources:
+  req: "Kokeb Labs, draft requirements: trace/requirements.yml. None is approved or verified."
+  conn: "Kokeb Labs, ADR-0002, connectors and board size. Proposed."
+  pow: "Kokeb Labs, ADR-0003, power and logic levels. Proposed."
+  bus: "Kokeb Labs, ADR-0004, bus selection, address and pull-ups. Proposed."
+  mech: "Kokeb Labs, ADR-0005, mounting, pressure port and enclosures. Proposed."
+  base: "Kokeb Labs, engineering baseline: docs/engineering.md, with the open questions."
+  bosch: "Bosch Sensortec, BMP581 data sheet BST-BMP581-DS004-13, revision 1.13."
