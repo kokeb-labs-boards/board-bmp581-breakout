@@ -1,0 +1,46 @@
+# Board views from the real KiCad files (docs/renders/renders.json), drawn by the pinned KiCad image with no network.
+# Runs when a board file or the view list changes, by hand, or on a branch named renders/** for any other revision.
+# Download the board-renders artifact into docs/renders/ and commit it with the change that caused it.
+name: renders
+on:
+  pull_request:
+    paths:
+      - 'hardware/**/*.kicad_pcb'
+      - 'docs/**/renders.json'
+      - '.ci/render_board.py'
+      - '.github/workflows/renders.yml'
+  push:
+    branches: ['renders/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: renders-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  render:
+    name: Render board views
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      KICAD_IMAGE: kicad/kicad:10.0.8-full@sha256:4ae56a2c3202334383ab70ad698c649d7a9e2b7ba207088b2a38eca40a2b4e84
+      LOG_IMAGES: ${{ github.event_name == 'push' && '--log-base64' || '' }}  # for tools that can read logs only
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Render with KiCad (network disabled)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/renders"
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
+            -u "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "$PWD:/src:ro" -v "$RUNNER_TEMP/renders:/out" \
+            --entrypoint python3 "$KICAD_IMAGE" -I /src/.ci/render_board.py --repo /src --out /out $LOG_IMAGES
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: board-renders
+          path: ${{ runner.temp }}/renders/
+          retention-days: 30
+          if-no-files-found: error

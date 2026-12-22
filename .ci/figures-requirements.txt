@@ -1,0 +1,8 @@
+# For .ci/board_figures.py and .ci/board_datasheet.py
+brotli==1.2.1
+fonttools==4.69.1
+Markdown==3.11.4
+pillow==13.0.0
+pymupdf==2.3
+PyYAML==6.0.3
+weasyprint==70.0

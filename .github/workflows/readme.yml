@@ -1,0 +1,35 @@
+# The README, its figures and the datasheet against the board README standard. Part of the Kokeb Labs board template.
+# No KiCad, about a minute.
+name: readme
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: readme-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    name: README standard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 .ci/readme_check.py
+  figures:
+    name: Figures and datasheet match the board
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/figures"
+          "$RUNNER_TEMP/figures/bin/python" -m pip install --disable-pip-version-check -r .ci/figures-requirements.txt
+          "$RUNNER_TEMP/figures/bin/python" .ci/board_figures.py --check
+          "$RUNNER_TEMP/figures/bin/python" .ci/board_datasheet.py --check
