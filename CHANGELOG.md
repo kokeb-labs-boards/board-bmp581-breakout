@@ -8,3 +8,5 @@ the software it uses.
 ### Added
 
 - Repository created from [`board-template`](https://github.com/kokeb-labs/board-template).
+- README with specifications, block diagram, planned connectors and status, checked by `.ci/readme_check.py`.
+- `docs/history/`: index of the decisions and the timeline.
