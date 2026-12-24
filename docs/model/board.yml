@@ -1,0 +1,144 @@
+# Facts of the planned board for its README figures and its concept datasheet. One place, so the two cannot disagree.
+# There is no schematic yet, so "planned: true": nothing is looked up and the diagrams are drawn with a dashed outline.
+# Sources: trace/requirements.yml and docs/adr/. Guide: board-platform standards/board-readme.md
+schema: kokeb.board/1
+name: BMP581-Breakout
+family: Open boards
+subtitle: Planned breakout board for the Bosch BMP581
+revision: A0
+state: Concept. No schematic, no layout, nothing to build
+planned: true
+assets: docs/datasheet/assets
+button: [Concept datasheet, "Planned board, revision A0"]
+
+groups:
+  config: {label: Solder jumpers, tone: slate}
+  bus: {label: I²C bus, tone: teal}
+  power: {label: Power, tone: orange}
+  connector: {label: Connectors, tone: grey}
+
+hub:
+  ref: U1
+  title: BMP581
+  lines: [Pressure sensor, 30 to 125 kPa, I²C or SPI, 2 × 2 mm]
+
+blocks:
+  - ref: JB
+    group: config
+    sheet: left
+    side: left
+    title: Bus jumper
+    lines: [I²C as delivered, or four-wire SPI]
+    bus: CSB
+    flow: out
+  - ref: JA
+    group: config
+    sheet: left
+    side: left
+    title: Address jumper
+    lines: ["0x47 as delivered", "or 0x46"]
+    bus: SDO
+    flow: out
+  - ref: RP
+    group: bus
+    side: right
+    title: Pull-ups
+    lines: [4.7 kΩ to VDDIO, Removable]
+    bus: I²C
+    flow: out
+
+ports:
+  - {refs: [J2, J3], side: right, title: Plug-in, line: "J2, J3, JST SH", bus: I²C, sheet: right, tags: {A: ""}}
+
+carrier:
+  refs: [J1]
+  title: Pin header
+  line: One row of 8 pins, 2.54 mm. The pin order is open
+  bus: I²C, SPI
+  signals:
+    - [GND, "", "", Power]
+    - [SCK, "", "", Serial]
+    - [SDI, "", "", Serial]
+    - [SDO, "", "", Serial]
+    - [CSB, "", "", Serial]
+    - [INT, "", ""]
+
+power:
+  title: Two solder jumpers choose the supply
+  rails_title: Supplies
+  maker_title: SET BY
+  inputs:
+    - title: 3.3 V in
+      chip: "VDD, 3.3 V"
+      net: 3V3_IN   # working names, there is no schematic yet
+      where: J1 to J3
+      range: Direct
+      limit: ""
+      to: VDD
+    - title: 5 V in
+      net: 5V_IN
+      where: no pin yet
+      range: Through the regulator
+      limit: ""
+      to: VDD
+    - title: Logic supply
+      net: VDDIO_IN
+      chip: "VDDIO"
+      where: J1
+      range: 1.08 to 3.6 V
+      limit: Only for hosts below 3.3 V
+      to: VDDIO
+  bus: {title: "", text: "One picks 3.3 V or the regulator, the other ties the logic supply to it"}
+  rails:
+    - source: Supply jumper
+      volts: VDD
+      name: Sensor
+      from: [3V3_IN, 5V_IN]
+      from_text: 3.3 V, or a regulator
+      net: VDD
+      pins: []
+      feeds: [[U1, Sensor, hub]]
+    - source: Logic jumper
+      volts: VDDIO
+      name: Logic
+      from: [VDD, VDDIO_IN]
+      from_text: VDD, or its own pin
+      net: VDDIO
+      pins: []
+      feeds: [[U1, Sensor interface, hub], [RP, Pull-ups, bus]]
+
+connectors: []
+
+specs:   # what, value, name of the source, file. The README and the datasheet print the same rows
+  - [Sensor, Bosch BMP581, R-001, trace/requirements.yml]
+  - [Sensor supply (VDD), Kept within 1.71 to 3.6 V, R-003, trace/requirements.yml]
+  - - Logic supply (VDDIO)
+    - Kept within 1.08 to 3.6 V. Tied to VDD unless a jumper is changed
+    - R-003 and R-009
+    - trace/requirements.yml
+  - [Input supply, "3.3 V, or 5 V through a regulator on the board", R-008, trace/requirements.yml]
+  - [Logic level, At most VDDIO. No level shifter for 5 V logic, ADR-0003, docs/adr/0003-power-and-logic-levels.md]
+  - [Bus, I²C or four-wire SPI, R-001 and R-002, trace/requirements.yml]
+  - [I²C address, "0x47 as delivered, 0x46 by jumper", R-016, trace/requirements.yml]
+  - - I²C pull-ups
+    - 4.7 kΩ to VDDIO, removable. The value is not verified
+    - ADR-0004
+    - docs/adr/0004-bus-selection-and-pull-ups.md
+  - [Board size, "At most 25.4 × 20.3 mm, to be confirmed by the first layout", R-013, trace/requirements.yml]
+  - [Mounting, Two non-plated holes for M2.5 screws, R-012, trace/requirements.yml]
+  - - Layout under the sensor
+    - No vias, traces or solder mask. At least 200 µm between pads
+    - R-018
+    - trace/requirements.yml
+  - [Operating temperature, Not specified yet for the board, Requirements, trace/requirements.yml]
+
+alt:
+  module: >-
+    Planned block diagram of the BMP581 breakout, with a dashed outline because nothing is designed yet. A power
+    band runs across the top: 3.3 V, a separate logic supply and a 5 V input without a pin yet, then the two solder
+    jumpers that choose the sensor supply and the logic supply. Below, the pressure sensor is in the middle, with
+    solder jumpers for the bus and the address and two plug-in connectors on its left and the pull-ups on its right.
+    An eight-pin header runs down the right side.
+  power: >-
+    Planned power distribution. A solder jumper takes 3.3 V directly or a regulator output from 5 V as the sensor
+    supply. A second jumper ties the logic supply to it or takes it from its own header pin.
